@@ -8,7 +8,7 @@
 <!--START_SECTION:comicstrip-->
 <p align="center">
  <a href="https://xkcd.com/">
- <img src="https://imgs.xkcd.com/comics/helicopter_tree_trimming.png" />
+ <img src="https://imgs.xkcd.com/comics/internet_friends.png" />
 </a>
 </p>
 <!--END_SECTION:comicstrip-->
