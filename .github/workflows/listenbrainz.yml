@@ -1,0 +1,31 @@
+name: ListenBrainz
+
+on:
+  schedule:
+    - cron: "2 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  listenbrainz:
+    name: Update ListenBrainz Charts
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Update README with ListenBrainz top albums
+        env:
+          LISTENBRAINZ_USER: brownstein
+        run: python3 scripts/update_listenbrainz.py
+
+      - name: Commit and push changes
+        run: |
+          if ! git diff --quiet README.md; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add README.md
+            git commit -m "Updated ListenBrainz weekly chart"
+            git push
+          fi
